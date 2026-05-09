@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – kvertigo369</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b0f;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --border: #1e2d3d;
+    --border2: #243447;
+    --accent: #00d4ff;
+    --accent2: #0099cc;
+    --accent3: #00ff9d;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #4a6280;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,212,255,0.015) 2px,
+      rgba(0,212,255,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Grid background */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(8,11,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  .nav-logo span { color: var(--text3); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--sans);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .hero-name .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+
+  .hero-title {
+    font-size: 13px;
+    color: var(--accent3);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-desc strong { color: var(--accent); font-weight: 500; }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 12px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: #00b8e0;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    padding: 12px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--sans);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    color: var(--accent3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-width: 580px;
+  }
+
+  .timeline-desc strong { color: var(--accent); font-weight: 500; }
+
+  .timeline-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+  }
+
+  .tag.accent { border-color: rgba(0,212,255,0.3); color: var(--accent); }
+  .tag.green { border-color: rgba(0,255,157,0.3); color: var(--accent3); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-number {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .project-name {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+
+  .project-stack {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .project-link {
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+  }
+
+  .project-card:hover .project-link { color: var(--accent3); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+
+  .skill-group-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .skill-item {
+    font-size: 12px;
+    color: var(--text2);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-item:last-child { border-bottom: none; }
+
+  .skill-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--accent3);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contact-text {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.03);
+  }
+
+  .contact-link-icon {
+    font-size: 16px;
+    width: 20px;
+    color: var(--accent);
+  }
+
+  /* TERMINAL BLOCK */
+  .terminal {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    font-size: 13px;
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #28ca41; }
+
+  .terminal-line { color: var(--text2); margin-bottom: 4px; }
+  .terminal-line .prompt { color: var(--accent3); }
+  .terminal-line .cmd { color: var(--text); }
+  .terminal-line .output { color: var(--text3); padding-left: 1rem; display: block; }
+  .terminal-line .success { color: var(--accent3); }
+  .terminal-line .highlight { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s infinite;
+    margin-left: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .fade-up-2 { animation-delay: 0.1s; opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards; }
+  .fade-up-3 { animation-delay: 0.2s; opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards; }
+  .fade-up-4 { animation-delay: 0.3s; opacity: 0; animation: fadeUp 0.6s 0.3s ease forwards; }
+  .fade-up-5 { animation-delay: 0.4s; opacity: 0; animation: fadeUp 0.6s 0.4s ease forwards; }
+
+  @media (max-width: 640px) {
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>//</span> kvertigo369<span>.dev</span></div>
+  <ul>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag fade-up">Self-taught Developer — India</div>
+  <h1 class="hero-name fade-up-2">
+    Building<br><span class="highlight">from zero.</span>
+  </h1>
+  <div class="hero-title fade-up-3">// CS Student &amp; AI App Developer</div>
+  <p class="hero-desc fade-up-4">
+    I started with <strong>just the basics</strong> and taught myself everything else —
+    APIs, AI integration, maps, deployment, real users.
+    No bootcamp. No paid course.
+    Every project here is proof that <strong>curiosity beats credentials.</strong>
+  </p>
+  <div class="hero-btns fade-up-5">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-secondary">Hire Me</a>
+  </div>
+  <div class="hero-stats fade-up-5">
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Live Apps</div>
+    </div>
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Tech Stacks</div>
+    </div>
+    <div>
+      <div class="stat-num">0→1</div>
+      <div class="stat-label">Self Taught</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="section-header">
+    <div class="section-tag">My Story</div>
+    <h2 class="section-title">The self-taught journey</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">The Beginning</div>
+      <div class="timeline-title">Picked up Python and never stopped</div>
+      <div class="timeline-desc">
+        No bootcamp. No paid course. Just curiosity, Google, and a lot of
+        <strong>Stack Overflow tabs.</strong> Learned Python fundamentals
+        and immediately started applying them to build real things.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Self-Study</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">First Original Project</div>
+      <div class="timeline-title">Built ForkFind — a restaurant discovery web app</div>
+      <div class="timeline-desc">
+        Designed and shipped a fully functional <strong>location-aware restaurant finder</strong>
+        using HTML, CSS, Vanilla JavaScript, Leaflet.js and OpenStreetMap —
+        completely free, no paid APIs. Features live GPS detection, budget filters,
+        cuisine categories, diet preferences, and real-time directions.
+        Deployed on GitHub Pages.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag accent">HTML/CSS/JS</span>
+        <span class="tag accent">Leaflet.js</span>
+        <span class="tag accent">OpenStreetMap</span>
+        <span class="tag accent">Overpass API</span>
+        <span class="tag green">Live ↗</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">AI Development</div>
+      <div class="timeline-title">Built & deployed a JEE AI Tutor App</div>
+      <div class="timeline-desc">
+        Integrated the <strong>Groq API (Llama 3.3 70B)</strong> to build a conversational
+        AI tutor for JEE exam preparation. Built the UI with Streamlit, managed secrets
+        securely, deployed on Streamlit Cloud, and pushed code to GitHub — all independently.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">Streamlit</span>
+        <span class="tag accent">Groq API</span>
+        <span class="tag accent">Llama 3.3</span>
+        <span class="tag green">Live ↗</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Entrepreneurship</div>
+      <div class="timeline-title">Launched a zero-capital e-commerce store</div>
+      <div class="timeline-desc">
+        Built an online store with <strong>zero startup capital</strong> using
+        print-on-demand and digital products. Learning real-world product, marketing,
+        and business fundamentals alongside coding.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">E-commerce</span>
+        <span class="tag">Digital Products</span>
+        <span class="tag">Entrepreneurship</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">What's Next</div>
+      <div class="timeline-title">Flutter app → Play Store → Full-stack</div>
+      <div class="timeline-desc">
+        Currently learning <strong>Flutter</strong> to convert the JEE AI Tutor into
+        an Android app for the Play Store. Next goals: React, Node.js, and building
+        full-stack products that solve real problems for real people.
+      </div>
+      <div class="timeline-tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag green">In Progress</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">Work</div>
+    <h2 class="section-title">Projects I've shipped</h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://kvertigo369-rgb.github.io/forkfind-app/" target="_blank">
+      <div class="project-number">01 — First Project</div>
+      <div class="project-name">ForkFind</div>
+      <div class="project-desc">
+        A smart, location-aware restaurant discovery app.
+        Detects your live GPS location, fetches real nearby restaurants
+        via OpenStreetMap, and lets you filter by budget, diet, cuisine,
+        and open status. Includes live turn-by-turn directions.
+        Zero cost. No backend. No API keys.
+      </div>
+      <div class="project-footer">
+        <div class="project-stack">HTML · CSS · JS · Leaflet.js · OpenStreetMap</div>
+        <div class="project-link">Live App ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://jee-ai-tutor-iwd9wkilj4veqkcg4xt6ip.streamlit.app/" target="_blank">
+      <div class="project-number">02 — AI App</div>
+      <div class="project-name">JEE AI Tutor</div>
+      <div class="project-desc">
+        A conversational AI tutor for JEE Main & Advanced students.
+        Powered by Llama 3.3 70B via Groq API. Gives step-by-step
+        concept explanations, highlights common mistakes, renders
+        proper math equations, and supports file/PDF uploads.
+        Supports Hinglish.
+      </div>
+      <div class="project-footer">
+        <div class="project-stack">Python · Streamlit · Groq · Llama 3.3</div>
+        <div class="project-link">Live App ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/kvertigo369-rgb/forkfind-app" target="_blank">
+      <div class="project-number">03 — Open Source</div>
+      <div class="project-name">ForkFind — Source Code</div>
+      <div class="project-desc">
+        Full source code for ForkFind. Pure HTML/CSS/JS — no frameworks,
+        no build tools, no npm install. Just open index.html and it works.
+        Shows how powerful vanilla web tech can be in the right hands.
+      </div>
+      <div class="project-footer">
+        <div class="project-stack">GitHub Repository</div>
+        <div class="project-link">View Code ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://github.com/kvertigo369-rgb/Jee-ai-tutor" target="_blank">
+      <div class="project-number">04 — Open Source</div>
+      <div class="project-name">JEE Tutor — Source Code</div>
+      <div class="project-desc">
+        Full source code for the JEE AI Tutor. Includes Groq API integration,
+        chat history, subject selector, math rendering with LaTeX,
+        PDF/image file upload support, and secure secrets handling.
+      </div>
+      <div class="project-footer">
+        <div class="project-stack">GitHub Repository</div>
+        <div class="project-link">View Code ↗</div>
+      </div>
+    </a>
+
+    <div class="project-card" style="cursor: default;">
+      <div class="project-number">05 — Coming Soon</div>
+      <div class="project-name">JEE Tutor Android App</div>
+      <div class="project-desc">
+        Flutter-based Android app version of the JEE AI Tutor.
+        Will feature offline mode, push notifications for study reminders,
+        PYQ database, and weak topic tracking. Targeting Play Store launch.
+      </div>
+      <div class="project-footer">
+        <div class="project-stack">Flutter · Dart · Firebase</div>
+        <div class="project-link" style="color: var(--text3);">In Progress</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TERMINAL / ABOUT -->
+<section>
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+    </div>
+    <div class="terminal-line"><span class="prompt">➜ </span><span class="cmd">whoami</span></div>
+    <div class="terminal-line"><span class="output highlight">kvertigo369 — CS student, self-taught developer, India</span></div>
+    <br>
+    <div class="terminal-line"><span class="prompt">➜ </span><span class="cmd">cat skills.txt</span></div>
+    <div class="terminal-line"><span class="output">Python, Streamlit, HTML, CSS, JavaScript, Leaflet.js</span></div>
+    <div class="terminal-line"><span class="output">Groq API, OpenStreetMap APIs, Git, GitHub</span></div>
+    <div class="terminal-line"><span class="output">Currently learning: Flutter, React, Node.js</span></div>
+    <br>
+    <div class="terminal-line"><span class="prompt">➜ </span><span class="cmd">cat approach.txt</span></div>
+    <div class="terminal-line"><span class="output success">I build things first. I learn what I need to build them.</span></div>
+    <div class="terminal-line"><span class="output success">Every project solves a real problem for real people.</span></div>
+    <br>
+    <div class="terminal-line"><span class="prompt">➜ </span><span class="cmd">cat goal.txt</span></div>
+    <div class="terminal-line"><span class="output highlight">Land a top tech internship. Build products that matter.</span></div>
+    <br>
+    <div class="terminal-line"><span class="prompt">➜ </span><span class="cmd">_<span class="cursor"></span></span></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">Stack</div>
+    <h2 class="section-title">Skills & technologies</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>HTML / CSS</div>
+      <div class="skill-item"><span class="skill-dot"></span>JavaScript</div>
+      <div class="skill-item"><span class="skill-dot"></span>Dart (learning)</div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Frameworks & Tools</div>
+      <div class="skill-item"><span class="skill-dot"></span>Streamlit</div>
+      <div class="skill-item"><span class="skill-dot"></span>Leaflet.js</div>
+      <div class="skill-item"><span class="skill-dot"></span>Git & GitHub</div>
+      <div class="skill-item"><span class="skill-dot"></span>Flutter (learning)</div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI & APIs</div>
+      <div class="skill-item"><span class="skill-dot"></span>Groq API</div>
+      <div class="skill-item"><span class="skill-dot"></span>Llama 3.3 70B</div>
+      <div class="skill-item"><span class="skill-dot"></span>Gemini API</div>
+      <div class="skill-item"><span class="skill-dot"></span>REST APIs</div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Deployment</div>
+      <div class="skill-item"><span class="skill-dot"></span>Streamlit Cloud</div>
+      <div class="skill-item"><span class="skill-dot"></span>GitHub Pages</div>
+      <div class="skill-item"><span class="skill-dot"></span>Vercel (learning)</div>
+      <div class="skill-item"><span class="skill-dot"></span>Play Store (soon)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Let's Talk</div>
+    <h2 class="section-title">Open to opportunities</h2>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <p class="contact-text">
+        I'm a self-taught CS student actively looking for
+        <strong style="color: var(--accent);">internships, part-time roles,
+        and freelance projects.</strong>
+        <br><br>
+        I bring more than just code — I bring the mindset of someone who
+        taught themselves to build real products from scratch.
+        If you're looking for someone hungry to learn and ship,
+        let's talk.
+      </p>
+      <a href="mailto:k.vertigo369@gmail.com" class="btn-primary">Send me an email ↗</a>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:k.vertigo369@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        k.vertigo369@gmail.com
+      </a>
+      <a href="https://github.com/kvertigo369-rgb" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        github.com/kvertigo369-rgb
+      </a>
+      <a href="https://jee-ai-tutor-iwd9wkilj4veqkcg4xt6ip.streamlit.app/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◈</span>
+        JEE AI Tutor — Live App
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by kvertigo369 — self-taught, from scratch, with curiosity.</p>
+</footer>
+
+</body>
+</html>
